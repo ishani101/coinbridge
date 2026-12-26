@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoinBridge · Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.8-3.5M4 4v4h4M4 13a8 8 0 0 0 14.8 3.5M20 20v-4h-4"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+      <symbol id="i-bridge" viewBox="0 0 24 24"><path d="M2 17h20M4 17V11M20 17V11M4 11c3 0 5-4 8-4s5 4 8 4M8 17v-4.5M12 17v-6M16 17v-4.5"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="bg" aria-hidden="true"><i></i><i></i></div>
+
+  <main class="wrap">
+    <header class="head">
+      <div class="logo"><span class="logo-mark"><svg class="i"><use href="#i-bridge"/></svg></span>Coin<b>Bridge</b></div>
+      <div class="live" id="live" data-state="loading"><span class="dot"></span><span id="liveText">Loading rates…</span></div>
+    </header>
+
+    <section class="hero">
+      <h1>Convert money<br /><span>at today's rate.</span></h1>
+      <p class="sub">INR, USD, EUR, CAD and more, with live rates and a 30-day trend.</p>
+    </section>
+
+    <section class="converter" aria-label="Converter">
+      <div class="field amount-field">
+        <label for="amount">Amount</label>
+        <div class="amount-row">
+          <span class="sym" id="fromSym">$</span>
+          <input id="amount" inputmode="decimal" autocomplete="off" value="100" aria-label="Amount" />
+        </div>
+        <div class="quick" id="quick">
+          <button data-v="1">1</button><button data-v="10">10</button><button data-v="100">100</button><button data-v="1000">1,000</button><button data-v="10000">10,000</button>
+        </div>
+      </div>
+
+      <div class="pair">
+        <div class="field">
+          <label>From</label>
+          <div class="select" id="fromSel"></div>
+        </div>
+        <button class="swap" id="swap" aria-label="Swap currencies" title="Swap"><svg class="i"><use href="#i-swap"/></svg></button>
+        <div class="field">
+          <label>To</label>
+          <div class="select" id="toSel"></div>
+        </div>
+      </div>
+
+      <div class="result" id="result" aria-live="polite">
+        <p class="from-line" id="fromLine">100 US Dollar =</p>
+        <p class="big" id="big">—</p>
+        <div class="rate-row">
+          <span id="rateLine">1 USD = — INR</span>
+          <button class="chip-btn" id="copyRes"><svg class="i"><use href="#i-copy"/></svg> Copy</button>
+        </div>
+      </div>
+      <p class="error" id="error" hidden></p>
+    </section>
+
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2><svg class="i"><use href="#i-trend"/></svg> <span id="chartTitle">USD → INR</span></h2>
+        <div class="range" id="range">
+          <button data-days="7">7D</button><button class="on" data-days="30">30D</button><button data-days="90">90D</button>
+        </div>
+      </div>
+      <div class="chart-meta" id="chartMeta"></div>
+      <div class="chart" id="chart"><p class="chart-msg">Loading trend…</p></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 id="allTitle">100 USD in other currencies</h2>
+      </div>
+      <div class="all" id="all"></div>
+    </section>
+
+    <footer class="foot">
+      <p><svg class="i"><use href="#i-info"/></svg> Mid-market reference rates for information only; banks and cards add their own margin.</p>
+      <p>Exchange rates: <a href="https://frankfurter.dev" target="_blank" rel="noopener">Frankfurter (frankfurter.dev)</a> · <button class="link" id="refresh"><svg class="i"><use href="#i-refresh"/></svg> Refresh rates</button></p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
